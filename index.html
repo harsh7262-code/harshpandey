@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Harsh Pandey — DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C96A;--gold-dark:#9A7A34;
+  --bg:#F7F5F0;--bg2:#EFEDE6;--bg3:#E5E2D8;
+  --ink:#1C1A16;--ink2:#3D3A34;--ink3:#7A7669;
+  --white:#FFFFFF;--card:#FDFCF9;
+  --accent:#1A3A5C;--accent2:#2B5F8E;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;cursor:none;
+}
+
+/* CURSOR */
+#cur,#cur2{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:10px;height:10px;background:var(--gold);transition:width .15s,height .15s,background .15s}
+#cur2{width:34px;height:34px;border:1.5px solid var(--gold);opacity:.4;transition:left .12s ease,top .12s ease}
+body.link-hover #cur{width:20px;height:20px;background:var(--gold-light);opacity:.6}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 60px;
+  background:rgba(247,245,240,0.88);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(201,168,76,0.18);
+  transition:padding .3s;
+}
+nav.scrolled{padding:14px 60px}
+.nav-logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;
+  color:var(--ink);letter-spacing:-.5px;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:.82rem;font-weight:500;color:var(--ink3);
+  text-decoration:none;letter-spacing:.5px;text-transform:uppercase;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1.5px;background:var(--gold);transition:width .25s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-hire{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 22px;background:var(--ink);color:var(--bg);
+  border-radius:100px;font-size:.8rem;font-weight:600;
+  text-decoration:none;letter-spacing:.3px;
+  transition:background .2s,transform .2s;
+}
+.nav-hire:hover{background:var(--gold);color:var(--ink);transform:scale(1.04)}
+.nav-hire .dot{width:7px;height:7px;border-radius:50%;background:#4CAF50;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;align-items:center;
+  padding:120px 60px 60px;gap:40px;
+  position:relative;overflow:hidden;
+}
+.hero-left{position:relative;z-index:2}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:100px;
+  border:1px solid rgba(201,168,76,0.35);
+  background:rgba(201,168,76,0.08);
+  font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold-dark);font-weight:600;margin-bottom:28px;
+  animation:up .8s ease both;
+}
+.hero-h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(3rem,5.5vw,5rem);font-weight:700;line-height:1.0;
+  letter-spacing:-2px;color:var(--ink);margin-bottom:6px;
+  animation:up .85s .05s ease both;
+}
+.hero-h1 em{color:var(--gold);font-style:normal}
+.hero-role{
+  font-family:'JetBrains Mono',monospace;font-size:.9rem;
+  color:var(--ink3);margin-bottom:28px;font-weight:400;
+  animation:up .9s .1s ease both;
+}
+.hero-desc{
+  font-size:1rem;line-height:1.8;color:var(--ink2);
+  max-width:460px;margin-bottom:40px;
+  animation:up .95s .15s ease both;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:up 1s .2s ease both}
+.btn-a{
+  padding:14px 32px;background:var(--ink);color:var(--bg);
+  border-radius:100px;font-weight:600;font-size:.88rem;
+  text-decoration:none;transition:background .2s,transform .2s;
+  letter-spacing:.2px;
+}
+.btn-a:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.btn-b{
+  padding:14px 32px;background:transparent;color:var(--ink);
+  border:1.5px solid rgba(28,26,22,.18);border-radius:100px;
+  font-weight:600;font-size:.88rem;text-decoration:none;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.btn-b:hover{border-color:var(--gold);color:var(--gold-dark);transform:translateY(-2px)}
+
+/* ELUSIVE BUTTON */
+.btn-elusive{
+  padding:14px 32px;background:rgba(201,168,76,0.1);
+  border:1.5px dashed rgba(201,168,76,.5);border-radius:100px;
+  font-weight:600;font-size:.88rem;color:var(--gold-dark);
+  cursor:none;user-select:none;
+  position:relative;transition:opacity .2s;
+  white-space:nowrap;
+}
+
+.hero-stats{
+  display:flex;gap:40px;margin-top:52px;padding-top:32px;
+  border-top:1px solid rgba(28,26,22,.1);
+  animation:up 1s .3s ease both;
+}
+.hstat-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1}
+.hstat-label{font-size:.75rem;color:var(--ink3);letter-spacing:.5px;text-transform:uppercase;margin-top:4px}
+
+/* 3D CARTOON AREA */
+.hero-right{
+  position:relative;z-index:2;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  animation:up 1s .25s ease both;
+}
+#cartoon-scene{width:100%;max-width:420px}
+
+/* HERO DECO */
+.hero-bg-deco{
+  position:absolute;right:-120px;top:-120px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);
+  z-index:0;
+}
+.hero-line{
+  position:absolute;bottom:0;left:60px;right:60px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent);
+}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.marquee-wrap{
+  overflow:hidden;background:var(--ink);padding:14px 0;
+  border-top:1px solid rgba(201,168,76,.15);
+  border-bottom:1px solid rgba(201,168,76,.15);
+}
+.marquee-track{
+  display:flex;gap:48px;width:max-content;
+  animation:scroll 22s linear infinite;
+}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+.marquee-item{
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;
+  color:rgba(247,245,240,.5);letter-spacing:1.5px;text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;white-space:nowrap;
+}
+.marquee-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION COMMONS */
+section{padding:100px 60px;position:relative}
+.sec-label{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);
+  margin-bottom:10px;
+}
+.sec-title{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--ink);
+  margin-bottom:56px;
+}
+.sec-title span{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:none}
+
+/* ABOUT */
+#about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-p{font-size:.95rem;line-height:1.85;color:var(--ink2);margin-bottom:16px}
+.about-p strong{color:var(--ink);font-weight:600}
+.info-stack{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.info-pill{
+  display:flex;align-items:center;gap:14px;padding:16px 20px;
+  background:var(--card);border:1px solid rgba(28,26,22,.08);
+  border-radius:12px;transition:border-color .2s,transform .2s;
+}
+.info-pill:hover{border-color:rgba(201,168,76,.35);transform:translateX(4px)}
+.info-ico{width:36px;height:36px;border-radius:8px;background:rgba(201,168,76,.1);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.info-label{font-size:.72rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.8px}
+.info-val{font-size:.9rem;font-weight:600;color:var(--ink);margin-top:1px}
+
+/* SKILLS */
+#skills{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sk-card{
+  background:var(--card);border:1px solid rgba(28,26,22,.08);
+  border-radius:14px;padding:24px;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.sk-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--accent2));
+  opacity:0;transition:opacity .25s;
+}
+.sk-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,.3);box-shadow:0 16px 40px rgba(28,26,22,.08)}
+.sk-card:hover::before{opacity:1}
+.sk-ico{font-size:1.6rem;margin-bottom:12px}
+.sk-title{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:700;
+  color:var(--gold-dark);letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  padding:4px 10px;border-radius:6px;font-size:.72rem;font-weight:500;
+  background:rgba(28,26,22,.05);border:1px solid rgba(28,26,22,.1);color:var(--ink2);
+}
+
+/* PROJECTS */
+#projects{background:var(--bg)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj-card{
+  background:var(--card);border:1px solid rgba(28,26,22,.08);
+  border-radius:16px;padding:32px;
+  transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;
+}
+.proj-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.proj-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(28,26,22,.1)}
+.proj-no{font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  letter-spacing:2px;color:var(--ink3);margin-bottom:14px;text-transform:uppercase}
+.proj-title{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;
+  color:var(--ink);line-height:1.35;margin-bottom:12px}
+.proj-desc{font-size:.88rem;color:var(--ink2);line-height:1.75;margin-bottom:20px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{
+  padding:4px 12px;border-radius:100px;font-size:.72rem;font-weight:600;
+  background:rgba(26,58,92,.08);border:1px solid rgba(26,58,92,.15);color:var(--accent);
+}
+.proj-visual{
+  aspect-ratio:16/10;border-radius:12px;
+  background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(26,58,92,.1));
+  border:1px solid rgba(28,26,22,.07);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.proj-visual canvas{width:100%!important;height:100%!important}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2)}
+.exp-wrap{max-width:800px}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1.5px;
+  background:linear-gradient(to bottom,var(--gold),transparent)}
+.tl-item{position:relative;margin-bottom:44px}
+.tl-dot{position:absolute;left:-35px;top:6px;width:14px;height:14px;
+  border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,168,76,.2)}
+.exp-card{background:var(--card);border:1px solid rgba(28,26,22,.08);border-radius:14px;padding:28px 32px}
+.exp-role{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:var(--ink)}
+.exp-co{color:var(--gold-dark);font-weight:600;font-size:.9rem;margin:2px 0}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--ink3);margin-bottom:18px}
+.exp-bullets{list-style:none}
+.exp-bullets li{font-size:.88rem;color:var(--ink2);line-height:1.7;
+  padding:4px 0 4px 18px;position:relative}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--gold)}
+
+/* CERT */
+#certifications{background:var(--bg)}
+.cert-card{
+  display:inline-flex;align-items:center;gap:20px;
+  padding:24px 32px;background:var(--card);
+  border:1px solid rgba(201,168,76,.25);border-radius:14px;
+}
+.cert-icon{font-size:2.2rem}
+.cert-title{font-weight:700;font-size:.95rem;color:var(--ink)}
+.cert-issuer{font-size:.82rem;color:var(--gold-dark);margin-top:2px;font-weight:600}
+
+/* CONTACT */
+#contact{background:var(--bg2);text-align:center}
+.contact-inner{max-width:580px;margin:0 auto}
+.contact-desc{font-size:.95rem;color:var(--ink2);line-height:1.8;margin-bottom:32px}
+.contact-email{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(.95rem,2vw,1.3rem);font-weight:700;
+  color:var(--ink);text-decoration:none;
+  display:inline-block;margin-bottom:32px;
+  padding-bottom:4px;border-bottom:2px solid var(--gold);
+  transition:color .2s,letter-spacing .25s;
+}
+.contact-email:hover{color:var(--gold-dark);letter-spacing:2px}
+.clinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.clink{
+  padding:12px 28px;border:1.5px solid rgba(28,26,22,.15);
+  border-radius:100px;color:var(--ink2);text-decoration:none;
+  font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.clink:hover{border-color:var(--gold);color:var(--gold-dark);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  padding:24px 60px;border-top:1px solid rgba(28,26,22,.08);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.8rem;color:var(--ink3);background:var(--bg);
+}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:var(--bg);padding:12px 28px;border-radius:100px;
+  font-size:.85rem;font-weight:500;z-index:1000;opacity:0;
+  transition:transform .3s,opacity .3s;pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:900px){
+  #hero,#about{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .proj-grid{grid-template-columns:1fr}
+  .proj-card.featured{grid-column:1;display:block}
+  .proj-card.featured .proj-visual{display:none}
+  nav{padding:16px 24px}
+  section{padding:72px 24px}
+  .hero-stats{flex-wrap:wrap;gap:24px}
+  footer{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Harsh <span>Pandey.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:harshpandey7262@gmail.com" class="nav-hire">
+    <span class="dot"></span> Open to Work
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-deco"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span style="width:7px;height:7px;border-radius:50%;background:#4CAF50;display:inline-block"></span>
+      DevOps Engineer · Ahmedabad, IN
+    </div>
+    <h1 class="hero-h1">Building<br/>infra that<br/><em>never breaks.</em></h1>
+    <p class="hero-role">AWS · Linux · CI/CD · Containers · Monitoring</p>
+    <p class="hero-desc">
+      I automate deployments, harden cloud infrastructure, and build pipelines that
+      let teams ship with confidence — every single day.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-a">View My Work</a>
+      <a href="#contact" class="btn-b">Let's Talk</a>
+      <button class="btn-elusive" id="elusiveBtn" aria-label="Why not hire me — try to click!">
+        Why not to hire me? 😄
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hstat-num">1.5+</div>
+        <div class="hstat-label">Years Exp</div>
+      </div>
+      <div>
+        <div class="hstat-num">5+</div>
+        <div class="hstat-label">Projects</div>
+      </div>
+      <div>
+        <div class="hstat-num">99%</div>
+        <div class="hstat-label">Uptime</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D CARTOON -->
+  <div class="hero-right">
+    <div id="cartoon-scene">
+      <canvas id="cartoon-canvas" style="width:100%;display:block"></canvas>
+    </div>
+  </div>
+
+  <div class="hero-line"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="mqt">
+    <span class="marquee-item"><span class="marquee-dot"></span>AWS EC2</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Linux Admin</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>GitHub Actions</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Docker</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Jenkins</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Nginx</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Prometheus</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Grafana</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zabbix</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bash Scripting</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>VPC Architecture</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>IAM</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CI/CD Pipelines</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>AWS EC2</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Linux Admin</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>GitHub Actions</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Docker</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Jenkins</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Nginx</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Prometheus</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Grafana</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zabbix</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bash Scripting</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>VPC Architecture</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>IAM</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CI/CD Pipelines</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">01 — About</div>
+  <h2 class="sec-title">The person<br/>behind the <span>pipeline.</span></h2>
+  <div class="about-grid reveal">
+    <div>
+      <p class="about-p">I'm a <strong>DevOps Engineer</strong> based in Ahmedabad who lives at the intersection of reliability and automation. My job is making sure things <strong>stay up, deploy fast, and scale</strong> without drama.</p>
+      <p class="about-p">At <strong>STP Web Hosting</strong>, I manage Linux production servers, build cloud infrastructure on AWS, write automation scripts, and keep monitoring dashboards green. I care deeply about clean pipelines and system observability.</p>
+      <p class="about-p">I'm currently exploring opportunities at companies building at scale — where DevOps work has real impact on real users.</p>
+    </div>
+    <div class="info-stack">
+      <div class="info-pill">
+        <div class="info-ico">📍</div>
+        <div><div class="info-label">Location</div><div class="info-val">Ahmedabad, Gujarat, India</div></div>
+      </div>
+      <div class="info-pill">
+        <div class="info-ico">💼</div>
+        <div><div class="info-label">Current Role</div><div class="info-val">DevOps Engineer @ STP Web Hosting</div></div>
+      </div>
+      <div class="info-pill">
+        <div class="info-ico">🎓</div>
+        <div><div class="info-label">Degree</div><div class="info-val">B.Tech CS — Marwadi University, 2025</div></div>
+      </div>
+      <div class="info-pill">
+        <div class="info-ico">📧</div>
+        <div><div class="info-label">Email</div><div class="info-val">harshpandey7262@gmail.com</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">02 — Skills</div>
+  <h2 class="sec-title">Tools I use<br/>to get things <span>done.</span></h2>
+  <div class="skills-grid reveal">
+    <div class="sk-card"><div class="sk-ico">☁️</div><div class="sk-title">Cloud</div>
+      <div class="tags"><span class="tag">AWS EC2</span><span class="tag">AWS IAM</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">NAT Gateway</span><span class="tag">IGW</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">🐧</div><div class="sk-title">Operating Systems</div>
+      <div class="tags"><span class="tag">Ubuntu</span><span class="tag">CentOS</span><span class="tag">Linux Admin</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">⚙️</div><div class="sk-title">CI/CD</div>
+      <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">Pipelines</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">🐳</div><div class="sk-title">Containers</div>
+      <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">📊</div><div class="sk-title">Monitoring</div>
+      <div class="tags"><span class="tag">Zabbix</span><span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">Log Analysis</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">🌐</div><div class="sk-title">Web Servers</div>
+      <div class="tags"><span class="tag">Nginx</span><span class="tag">Apache</span><span class="tag">Reverse Proxy</span><span class="tag">SSL</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">💻</div><div class="sk-title">Scripting</div>
+      <div class="tags"><span class="tag">Bash Scripting</span><span class="tag">Python</span><span class="tag">Automation</span></div>
+    </div>
+    <div class="sk-card"><div class="sk-ico">🔀</div><div class="sk-title">Version Control</div>
+      <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Branching</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">03 — Projects</div>
+  <h2 class="sec-title">Things I've<br/>actually <span>shipped.</span></h2>
+  <div class="proj-grid reveal">
+
+    <div class="proj-card featured">
+      <div>
+        <div class="proj-no">Project 01 · Featured</div>
+        <h3 class="proj-title">AWS Public Private Subnet Architecture</h3>
+        <p class="proj-desc">Designed and implemented a production-grade AWS VPC with isolated public and private subnets. Configured Internet Gateway for public access and NAT Gateway for private instance outbound connectivity. Deployed EC2 instances with strict Security Groups and Route Tables enforcing least-privilege network access.</p>
+        <div class="proj-tags">
+          <span class="ptag">AWS VPC</span><span class="ptag">EC2</span><span class="ptag">NAT Gateway</span><span class="ptag">Security Groups</span><span class="ptag">Route Tables</span>
+        </div>
+      </div>
+      <div class="proj-visual" id="pv1"></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-no">Project 02</div>
+      <h3 class="proj-title">Automated AWS Infra Deployment via Bash & EC2</h3>
+      <p class="proj-desc">Built Bash scripts automating EC2 provisioning, AMI selection, and security group attachment — reducing setup time by 60%. Integrated with GitHub Actions for auto-deploy on push.</p>
+      <div class="proj-tags"><span class="ptag">Bash</span><span class="ptag">AWS EC2</span><span class="ptag">GitHub Actions</span><span class="ptag">CloudWatch</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-no">Project 03</div>
+      <h3 class="proj-title">Dockerized Web App Deployment on AWS EC2</h3>
+      <p class="proj-desc">Containerized a multi-component web app with Docker Compose. Deployed to EC2 with Nginx reverse proxy + SSL. Full CI/CD via GitHub Actions on every merge to main.</p>
+      <div class="proj-tags"><span class="ptag">Docker</span><span class="ptag">Nginx</span><span class="ptag">AWS EC2</span><span class="ptag">GitHub Actions</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-no">Project 04</div>
+      <h3 class="proj-title">CI/CD Pipeline with GitHub Actions</h3>
+      <p class="proj-desc">End-to-end pipeline with automated testing, Docker image build, and zero-downtime deployment. Significantly reduced release times and improved environment consistency.</p>
+      <div class="proj-tags"><span class="ptag">GitHub Actions</span><span class="ptag">Docker</span><span class="ptag">CI/CD</span><span class="ptag">Linux</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-no">Project 05</div>
+      <h3 class="proj-title">Server Automation via Bash Scripting</h3>
+      <p class="proj-desc">Suite of Bash scripts handling log rotation, disk alerts, and backup management — freeing significant team bandwidth for higher-priority engineering work.</p>
+      <div class="proj-tags"><span class="ptag">Bash</span><span class="ptag">Linux</span><span class="ptag">Cron</span><span class="ptag">Automation</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">04 — Experience</div>
+  <h2 class="sec-title">Where I've<br/>made an <span>impact.</span></h2>
+  <div class="exp-wrap reveal">
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="exp-card">
+          <div class="exp-role">DevOps Engineer</div>
+          <div class="exp-co">STP Web Hosting</div>
+          <div class="exp-period">2025 – Present · Ahmedabad, Gujarat</div>
+          <ul class="exp-bullets">
+            <li>Administered Linux servers (Ubuntu, CentOS), maintaining 99%+ uptime for production environments.</li>
+            <li>Deployed and managed web apps on Nginx and Apache with zero-downtime deployment strategies.</li>
+            <li>Automated repetitive server tasks using Bash, reducing manual effort by ~40%.</li>
+            <li>Set up CI/CD pipelines using GitHub Actions and Jenkins for streamlined deployments.</li>
+            <li>Containerized applications using Docker for consistent environment management.</li>
+            <li>Managed AWS EC2, IAM, and VPC for cloud infrastructure provisioning and security.</li>
+            <li>Monitored production systems with Zabbix, Grafana, and Prometheus for proactive alerting.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-label">05 — Certifications</div>
+  <h2 class="sec-title">Always <span>learning.</span></h2>
+  <div class="cert-card reveal">
+    <div class="cert-icon">🏆</div>
+    <div>
+      <div class="cert-title">Getting Started with Jenkins</div>
+      <div class="cert-issuer">SimpliLearn</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-label" style="text-align:center">06 — Contact</div>
+    <h2 class="sec-title" style="text-align:center">Got a role?<br/>Let's <span>talk.</span></h2>
+    <p class="contact-desc">I'm actively exploring DevOps and Cloud opportunities. If you have a role, a project, or just want to connect — reach out.</p>
+    <a href="mailto:harshpandey7262@gmail.com" class="contact-email">harshpandey7262@gmail.com</a>
+    <div class="clinks">
+      <a href="https://linkedin.com/in/harshpandey7262" class="clink" target="_blank">LinkedIn ↗</a>
+      <a href="mailto:harshpandey7262@gmail.com" class="clink">Email Me</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Harsh Pandey — DevOps Engineer</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:.75rem">Built with craft & caffeine ☕</span>
+</footer>
+
+<div id="toast">😄 Nice try! I don't give up that easily.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── CURSOR ─────────────────────────────────────────────────
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function rr(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  cur2.style.left=rx+'px';cur2.style.top=ry+'px';
+  requestAnimationFrame(rr);})();
+document.querySelectorAll('a,button,.sk-card,.proj-card,.info-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('link-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('link-hover'));
+});
+
+// ── NAV SCROLL ─────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+});
+
+// ── ELUSIVE BUTTON ─────────────────────────────────────────
+const btn=document.getElementById('elusiveBtn');
+const toast=document.getElementById('toast');
+let escaped=0;
+btn.addEventListener('mousemove',e=>{
+  const rect=btn.getBoundingClientRect();
+  const bx=rect.left+rect.width/2,by=rect.top+rect.height/2;
+  const dx=e.clientX-bx,dy=e.clientY-by;
+  const dist=Math.sqrt(dx*dx+dy*dy);
+  if(dist<120){
+    escaped++;
+    const angle=Math.atan2(dy,dx)+Math.PI;
+    const flee=130;
+    let nx=bx+Math.cos(angle)*flee,ny=by+Math.sin(angle)*flee;
+    nx=Math.max(80,Math.min(window.innerWidth-80,nx));
+    ny=Math.max(80,Math.min(window.innerHeight-200,ny));
+    btn.style.position='fixed';
+    btn.style.left=nx+'px';btn.style.top=ny+'px';
+    btn.style.transform='translate(-50%,-50%)';
+    btn.style.zIndex='500';
+    if(escaped===5){showToast("Getting closer... 👀");}
+    if(escaped===10){showToast("You're really trying! 😂");}
+  }
+});
+btn.addEventListener('click',()=>showToast("Haha! You can't click me! 😄"));
+function showToast(msg){
+  toast.textContent=msg||"😄 Nice try! I don't give up that easily.";
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),2600);
+}
+
+// ── SCROLL REVEAL ──────────────────────────────────────────
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── 3D CARTOON CHARACTER ───────────────────────────────────
+(function(){
+  const canvas=document.getElementById('cartoon-canvas');
+  const scene=document.getElementById('cartoon-scene');
+  const W=scene.offsetWidth||380,H=W*1.1;
+  canvas.width=W*2;canvas.height=H*2;
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(2);renderer.setSize(W,H);
+  renderer.shadowMap.enabled=true;
+
+  const camera=new THREE.PerspectiveCamera(45,W/H,0.1,100);
+  camera.position.set(0,1.2,5.5);camera.lookAt(0,0.8,0);
+
+  const scn=new THREE.Scene();
+
+  // Lighting
+  const amb=new THREE.AmbientLight(0xfff5e0,0.7);scn.add(amb);
+  const dir=new THREE.DirectionalLight(0xfff5e0,1.2);
+  dir.position.set(3,6,5);dir.castShadow=true;scn.add(dir);
+  const fill=new THREE.DirectionalLight(0xC9A84C,0.3);
+  fill.position.set(-4,2,-2);scn.add(fill);
+
+  // SKIN / MATERIAL shortcuts
+  const M=(c,r=0,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r||.85,metalness:m||0});
+  const skin   =M(0xF5C5A3,.8);
+  const darkHair=M(0x1A1008,.9);
+  const shirt  =M(0xF8F6F0,.9);
+  const pant   =M(0x2B3D5C,.85);
+  const shoe   =M(0x1A1008,.9);
+  const gold   =M(0xC9A84C,.3,.6);
+
+  const grp=new THREE.Group();scn.add(grp);
+
+  // Helper
+  function box(w,h,d,mat,x,y,z,rx=0,ry=0,rz=0){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z);m.rotation.set(rx,ry,rz);
+    m.castShadow=true;grp.add(m);return m;
+  }
+  function sph(r,mat,x,y,z){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,32),mat);
+    m.position.set(x,y,z);m.castShadow=true;grp.add(m);return m;
+  }
+  function cyl(rt,rb,h,mat,x,y,z,rx=0,ry=0,rz=0){
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat);
+    m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;grp.add(m);return m;
+  }
+
+  // BODY
+  // Torso
+  box(1.0,1.15,0.6,shirt,0,0.5,0);
+  // Collar
+  box(0.65,0.12,0.22,M(0xE8E4DA,.9),0,1.1,0.18);
+
+  // HEAD
+  const head=new THREE.Group();grp.add(head);
+  const headMesh=new THREE.Mesh(new THREE.SphereGeometry(0.46,32,32),skin);
+  headMesh.scale.set(1,1.08,0.94);head.add(headMesh);
+  head.position.set(0,1.58,0);
+
+  // Hair — short dark top
+  const hairTop=new THREE.Mesh(new THREE.SphereGeometry(0.46,32,32),darkHair);
+  hairTop.scale.set(1.02,0.55,1.0);hairTop.position.set(0,0.25,0);head.add(hairTop);
+  // hair side
+  const hairSide=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.26,0.88),darkHair);
+  hairSide.position.set(0,0.12,-0.04);head.add(hairSide);
+
+  // EYES
+  function makeEye(x){
+    const eg=new THREE.Group();
+    const white=new THREE.Mesh(new THREE.SphereGeometry(0.085,16,16),M(0xFFFFFF,.5));
+    const iris=new THREE.Mesh(new THREE.SphereGeometry(0.054,16,16),M(0x3B2A1A,.5));
+    iris.position.z=0.05;
+    const pupil=new THREE.Mesh(new THREE.SphereGeometry(0.03,12,12),M(0x0D0906,.2));
+    pupil.position.z=0.085;
+    eg.add(white);eg.add(iris);eg.add(pupil);
+    eg.position.set(x,0.07,0.38);head.add(eg);
+    return eg;
+  }
+  makeEye(-0.155);makeEye(0.155);
+
+  // Eyebrows
+  function brow(x){
+    const b=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.03,0.04),darkHair);
+    b.position.set(x,0.19,0.38);b.rotation.z=x<0?.12:-.12;head.add(b);
+  }
+  brow(-0.155);brow(0.155);
+
+  // Nose
+  const nose=new THREE.Mesh(new THREE.SphereGeometry(0.04,12,12),M(0xE8A882,.9));
+  nose.scale.set(1,1.2,1);nose.position.set(0,-0.02,0.43);head.add(nose);
+
+  // Smile
+  const smileGeo=new THREE.TorusGeometry(0.1,0.022,8,20,Math.PI*0.65);
+  const smile=new THREE.Mesh(smileGeo,M(0xC07060,.7));
+  smile.rotation.z=Math.PI;smile.position.set(0,-0.12,0.38);head.add(smile);
+
+  // Ears
+  function ear(x){
+    const e=new THREE.Mesh(new THREE.SphereGeometry(0.07,16,16),skin);
+    e.scale.set(0.5,1,0.7);e.position.set(x,0,0);head.add(e);
+  }
+  ear(-0.45);ear(0.45);
+
+  // NECK
+  cyl(0.16,0.18,0.22,skin,0,1.16,0);
+
+  // ARMS
+  // Left arm (viewer's right)
+  const armL=new THREE.Group();
+  const upperAL=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.11,0.55,16),shirt);
+  upperAL.position.y=-0.27;armL.add(upperAL);
+  const lowerAL=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.48,16),skin);
+  lowerAL.position.y=-0.73;armL.add(lowerAL);
+  const handL=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,12),skin);
+  handL.position.y=-1.01;armL.add(handL);
+  armL.position.set(-0.62,0.82,0);armL.rotation.z=0.18;
+  grp.add(armL);
+
+  // Right arm
+  const armR=new THREE.Group();
+  const upperAR=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.11,0.55,16),shirt);
+  upperAR.position.y=-0.27;armR.add(upperAR);
+  const lowerAR=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.48,16),skin);
+  lowerAR.position.y=-0.73;armR.add(lowerAR);
+  const handR=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,12),skin);
+  handR.position.y=-1.01;armR.add(handR);
+  armR.position.set(0.62,0.82,0);armR.rotation.z=-0.18;
+  grp.add(armR);
+
+  // LEGS
+  function leg(x){
+    const lg=new THREE.Group();
+    const upper=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.16,0.62,16),pant);
+    upper.position.y=-0.31;lg.add(upper);
+    const lower=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.12,0.58,16),pant);
+    lower.position.y=-0.89;lg.add(lower);
+    const sh=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.13,0.38),shoe);
+    sh.position.set(0,-1.19,0.06);lg.add(sh);
+    lg.position.set(x,-0.07,0);grp.add(lg);
+    return lg;
+  }
+  leg(-0.26);leg(0.26);
+
+  // Gold badge / ID card on shirt
+  const badge=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.16,0.04),gold);
+  badge.position.set(0.2,0.58,0.32);grp.add(badge);
+
+  // PLATFORM
+  const platform=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.9,0.9,0.08,48),
+    M(0xC9A84C,.4,.5)
+  );
+  platform.position.set(0,-1.29,0);grp.add(platform);
+
+  grp.position.y=-0.4;
+
+  // Hover mouse -> rotate
+  let targetRotY=0,currentRotY=0;
+  let hasMouse=false;
+  canvas.parentElement.addEventListener('mousemove',e=>{
+    hasMouse=true;
+    const rect=canvas.getBoundingClientRect();
+    const nx=(e.clientX-rect.left)/rect.width;
+    targetRotY=(nx-.5)*1.8;
+  });
+  canvas.parentElement.addEventListener('mouseleave',()=>{hasMouse=false;targetRotY=0;});
+
+  let t=0;
+  (function animate(){
+    requestAnimationFrame(animate);
+    t+=0.016;
+    currentRotY+=(targetRotY-currentRotY)*0.08;
+    grp.rotation.y=currentRotY+(!hasMouse?Math.sin(t*0.4)*0.08:0);
+    // subtle breathing
+    grp.position.y=-0.4+Math.sin(t*1.1)*0.015;
+    // arm wave
+    armR.rotation.z=-0.18+Math.sin(t*1.2)*0.1;
+    renderer.render(scn,camera);
+  })();
+
+  window.addEventListener('resize',()=>{
+    const nw=scene.offsetWidth;const nh=nw*1.1;
+    renderer.setSize(nw,nh);camera.aspect=nw/nh;camera.updateProjectionMatrix();
+    canvas.style.width=nw+'px';canvas.style.height=nh+'px';
+  });
+})();
+
+// ── AWS ARCH DIAGRAM in featured project ──────────────────
+(function(){
+  const c=document.getElementById('pv1');
+  if(!c)return;
+  const cv=document.createElement('canvas');
+  cv.style.cssText='width:100%;height:100%;display:block';
+  c.appendChild(cv);
+  const ctx=cv.getContext('2d');
+  function draw(){
+    const W=c.offsetWidth*2,H=c.offsetHeight*2;
+    cv.width=W;cv.height=H;
+    ctx.clearRect(0,0,W,H);
+    const s=W/400;
+    ctx.scale(s,s);
+
+    // VPC box
+    ctx.strokeStyle='rgba(201,168,76,.6)';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+    ctx.strokeRect(20,20,360,210);ctx.setLineDash([]);
+    ctx.fillStyle='rgba(201,168,76,.06)';ctx.fillRect(20,20,360,210);
+    ctx.fillStyle='rgba(201,168,76,.8)';ctx.font='bold 11px monospace';
+    ctx.fillText('AWS VPC',28,36);
+
+    // IGW
+    ctx.fillStyle='rgba(26,58,92,.9)';
+    roundRect(ctx,140,30,120,30,6);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 9px monospace';ctx.textAlign='center';
+    ctx.fillText('Internet Gateway',200,50);
+
+    // Public subnet
+    ctx.fillStyle='rgba(76,175,80,.08)';ctx.strokeStyle='rgba(76,175,80,.5)';
+    ctx.lineWidth=1;ctx.setLineDash([4,3]);
+    ctx.strokeRect(30,80,150,130);ctx.fillRect(30,80,150,130);
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(76,175,80,.8)';ctx.textAlign='left';ctx.font='bold 8px monospace';
+    ctx.fillText('Public Subnet',36,96);
+
+    // Private subnet
+    ctx.fillStyle='rgba(201,168,76,.08)';ctx.strokeStyle='rgba(201,168,76,.5)';
+    ctx.lineWidth=1;ctx.setLineDash([4,3]);
+    ctx.strokeRect(220,80,150,130);ctx.fillRect(220,80,150,130);
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(201,168,76,.8)';ctx.font='bold 8px monospace';
+    ctx.fillText('Private Subnet',226,96);
+
+    // EC2 in public
+    ctx.fillStyle='rgba(26,58,92,.85)';
+    roundRect(ctx,44,106,110,36,5);ctx.fill();
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 8px monospace';
+    ctx.fillText('EC2 Web Server',100,122);ctx.font='7px monospace';
+    ctx.fillText('Nginx · Public IP',100,134);
+
+    // NAT GW
+    ctx.fillStyle='rgba(201,168,76,.85)';
+    roundRect(ctx,44,158,110,36,5);ctx.fill();
+    ctx.fillStyle=ctx.fillStyle='#1A1008';ctx.textAlign='center';ctx.font='bold 8px monospace';
+    ctx.fillText('NAT Gateway',100,174);ctx.font='7px monospace';
+    ctx.fillText('Outbound only',100,186);
+
+    // EC2 private
+    ctx.fillStyle='rgba(26,58,92,.85)';
+    roundRect(ctx,234,106,122,36,5);ctx.fill();
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 8px monospace';
+    ctx.fillText('EC2 Backend',296,122);ctx.font='7px monospace';
+    ctx.fillText('No Public IP',296,134);
+
+    // DB private
+    ctx.fillStyle='rgba(100,60,20,.75)';
+    roundRect(ctx,234,158,122,36,5);ctx.fill();
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 8px monospace';
+    ctx.fillText('Database Server',296,174);ctx.font='7px monospace';
+    ctx.fillText('Private only',296,186);
+
+    // Arrows
+    ctx.strokeStyle='rgba(26,58,92,.6)';ctx.lineWidth=1.5;
+    arrow(ctx,200,60,200,80);  // IGW down
+    arrow(ctx,100,80,100,106); // to EC2
+    arrow(ctx,180,124,220,124); // EC2 -> backend
+    arrow(ctx,180,176,220,176); // NAT -> DB
+    arrow(ctx,100,78,296,106,true); // IGW to private (dashed)
+
+    // Internet cloud
+    ctx.fillStyle='rgba(247,245,240,.9)';
+    ctx.strokeStyle='rgba(28,26,22,.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(200,14,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(28,26,22,.7)';ctx.textAlign='center';ctx.font='7px monospace';
+    ctx.fillText('Internet',200,16);
+
+    // Route Table labels
+    ctx.fillStyle='rgba(28,26,22,.4)';ctx.font='6.5px monospace';ctx.textAlign='left';
+    ctx.fillText('RT: 0.0.0.0/0 → IGW',32,222);
+    ctx.fillText('RT: 0.0.0.0/0 → NAT',222,222);
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+  }
+
+  function arrow(ctx,x1,y1,x2,y2,dashed=false){
+    if(dashed)ctx.setLineDash([4,3]);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    ctx.setLineDash([]);
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.beginPath();
+    ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-8*Math.cos(a-0.4),y2-8*Math.sin(a-0.4));
+    ctx.lineTo(x2-8*Math.cos(a+0.4),y2-8*Math.sin(a+0.4));
+    ctx.closePath();ctx.fillStyle='rgba(26,58,92,.6)';ctx.fill();
+  }
+
+  draw();
+  window.addEventListener('resize',draw);
+  new ResizeObserver(draw).observe(c);
+})();
+</script>
+</body>
+</html>
